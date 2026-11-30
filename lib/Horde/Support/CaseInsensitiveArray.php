@@ -20,7 +20,10 @@
  * @copyright 2013-2017 Horde LLC
  * @license   http://www.horde.org/licenses/bsd BSD
  * @package   Support
- */
+ *
+ * TODO: FRAMEWORK_7_0: Stop extending ArrayIterator. Implement ArrayAccess,
+ * IteratorAggregate and Countable over a plain array instead
+ **/
 class Horde_Support_CaseInsensitiveArray extends ArrayIterator
 {
     /**
@@ -32,9 +35,18 @@ class Horde_Support_CaseInsensitiveArray extends ArrayIterator
     protected $_caseMap = [];
 
     /**
+     * ArrayIterator flags; tracked here because ArrayIterator::getFlags()
+     * is deprecated since PHP 8.6.
+     *
+     * @var integer
+     */
+    protected $_flags = 0;
+
+    /**
      */
     public function __construct($array = [], $flags = 0)
     {
+        $this->_flags = (int)$flags;
         parent::__construct($array, $flags);
 
         /* @performance PHP 8.4 In testing with 5-digit arrays, array_keys wins over foreach $array as $key => $value. */
@@ -50,7 +62,7 @@ class Horde_Support_CaseInsensitiveArray extends ArrayIterator
      */
     public function __clone()
     {
-        parent::__construct($this->getArrayCopy(), $this->getFlags());
+        parent::__construct($this->getArrayCopy(), $this->_flags);
     }
 
     /**
