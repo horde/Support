@@ -53,7 +53,7 @@ class CombineStream implements Horde_Stream_Wrapper_CombineStream
     public function fopen()
     {
         $context = stream_context_create(['horde-combine' => ['data' => $this]]);
-        return fopen('horde-combine://' . spl_object_hash($this), 'rb', false, $context);
+        return fopen('horde-combine://' . spl_object_id($this), 'rb', false, $context);
     }
 
     /**
@@ -64,7 +64,7 @@ class CombineStream implements Horde_Stream_Wrapper_CombineStream
     public function getFileObject()
     {
         $context = stream_context_create(['horde-combine' => ['data' => $this]]);
-        return new SplFileObject('horde-combine://' . spl_object_hash($this), 'rb', false, $context);
+        return new SplFileObject('horde-combine://' . spl_object_id($this), 'rb', false, $context);
     }
 
     /**

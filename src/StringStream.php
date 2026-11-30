@@ -53,7 +53,7 @@ class StringStream implements Horde_Stream_Wrapper_StringStream
     public function fopen()
     {
         return fopen(
-            self::WNAME . '://' . spl_object_hash($this),
+            self::WNAME . '://' . spl_object_id($this),
             'rb',
             false,
             stream_context_create([
@@ -72,7 +72,7 @@ class StringStream implements Horde_Stream_Wrapper_StringStream
     public function getFileObject()
     {
         return new SplFileObject(
-            self::WNAME . '://' . spl_object_hash($this),
+            self::WNAME . '://' . spl_object_id($this),
             'rb',
             false,
             stream_context_create([

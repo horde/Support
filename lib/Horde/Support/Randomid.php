@@ -41,7 +41,7 @@ class Horde_Support_Randomid
             uniqid(),
             mt_rand(),
             getmypid(),
-            spl_object_hash($this),
+            spl_object_id($this),
         ];
         if (function_exists('zend_thread_id')) {
             $elts[] = zend_thread_id();
