@@ -23,17 +23,17 @@ authors:
     active: false
     role: developer
 version:
-  release: 3.0.2
-  api: 3.0.0alpha1
+  release: 3.1.0alpha1
+  api: 3.0.0
 state:
   release: stable
-  api: alpha
+  api: stable
 license:
   identifier: BSD-2-Clause
   uri: http://www.horde.org/licenses/bsd
 dependencies:
   required:
-    php: ^8.1
+    php: ^8.2
     composer:
       horde/exception: ^3
       horde/stream_wrapper: ^3
@@ -43,9 +43,6 @@ keywords:
   - streams
 vendor: horde
 ci-platform:
-  '8.1':
-    - php: ^7.4 || ^8
-    - ext-dom
   '8.2':
     - php: ^7.4 || ^8
     - ext-dom
