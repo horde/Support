@@ -1,4 +1,14 @@
 ---
+3.0.3:
+  api: 3.0.3
+  state:
+    release: stable
+    api: stable
+  date: 2026-12-04
+  license:
+    identifier: BSD-2-Clause
+    uri: https://spdx.org/licenses/BSD-2-Clause.html
+  notes: 'fix(CaseInsensitiveArray): Don''t rely on getFlags but maintain flags ourselves'
 3.0.2:
   api: 3.0.2
   state:
